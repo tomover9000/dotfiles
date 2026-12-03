@@ -1,6 +1,7 @@
 " Vim themes settings
 set number
 set termguicolors
+syntax enable
 
 if empty(glob('~/.vim/autoload/plug.vim'))
   silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
@@ -16,10 +17,30 @@ Plug 'vim-airline/vim-airline-themes'
 Plug 'morhetz/gruvbox'
 Plug 'dracula/vim', { 'as': 'dracula' }
 Plug 'chriskempson/base16-vim'
+Plug 'catppuccin/vim', { 'as': 'catppuccin', 'branch': 'main' }
 
 call plug#end()
 
-colo base16-horizon-dark
+colorscheme catppuccin_latte
+colorscheme catppuccin_mocha
+
+function! SyncCatppuccinTheme()
+  call system('defaults read -g AppleInterfaceStyle 2>/dev/null')
+  if v:shell_error == 0
+    if get(g:, 'colors_name', '') !=# 'catppuccin_mocha'
+      set background=dark
+      colorscheme catppuccin_mocha
+    endif
+  else
+    if get(g:, 'colors_name', '') !=# 'catppuccin_latte'
+      set background=light
+      colorscheme catppuccin_latte
+    endif
+  endif
+endfunction
+
+call SyncCatppuccinTheme()
+
 
 filetype plugin indent on
 " show existing tab with 4 spaces width
