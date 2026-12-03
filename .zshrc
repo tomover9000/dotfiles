@@ -3,6 +3,7 @@
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+export EDITOR=/usr/bin/vim
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -10,71 +11,33 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="robbyrussell"
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
 # Which plugins would you like to load?
 plugins=(
     # other plugins...
     git
-    #zsh-autosuggestions
+    zsh-autosuggestions
     zsh-syntax-highlighting
     fzf-tab
     ssh
     z
+#    zsh-vi-mode
 )
+
+# zsh-vim-mode configuration
+# CURSOR
+#MODE_CURSOR_VIINS="#00ff00 blinking bar"
+#MODE_CURSOR_REPLACE="$MODE_CURSOR_VIINS #ff0000"
+#MODE_CURSOR_VICMD="green block"
+#MODE_CURSOR_SEARCH="#ff00ff steady underline"
+#MODE_CURSOR_VISUAL="$MODE_CURSOR_VICMD steady bar"
+#MODE_CURSOR_VLINE="$MODE_CURSOR_VISUAL #00ffff"
+# PROMPT
+#MODE_INDICATOR_VIINS='%F{15}<%F{8}INSERT<%f'
+#MODE_INDICATOR_VICMD='%F{10}<%F{2}NORMAL<%f'
+#MODE_INDICATOR_REPLACE='%F{9}<%F{1}REPLACE<%f'
+#MODE_INDICATOR_SEARCH='%F{13}<%F{5}SEARCH<%f'
+#MODE_INDICATOR_VISUAL='%F{12}<%F{4}VISUAL<%f'
+#MODE_INDICATOR_VLINE='%F{12}<%F{4}V-LINE<%f'
 
 # fzf tab compleetion
 # Enable fuzzy matching for completion
@@ -101,6 +64,35 @@ zstyle ':fzf-tab:*' fzf-bindings \
   'k:up' \
   'ctrl-j:down' \
   'ctrl-k:up'
+
+# zsh-vi-mode
+#
+#ZVM_SYSTEM_CLIPBOARD_ENABLED=true
+# The plugin will auto execute this zvm_after_select_vi_mode function
+function zvm_after_select_vi_mode() {
+  case $ZVM_MODE in
+    $ZVM_MODE_NORMAL)
+      # Something you want to do...
+      MODE="%F{red}NORMAL%f"
+    ;;
+    $ZVM_MODE_INSERT)
+      # Something you want to do...
+      MODE="%F{green}INSERT%f"
+    ;;
+    $ZVM_MODE_VISUAL)
+      # Something you want to do...
+      MODE="%F{yellow}VISUAL%f"
+    ;;
+    $ZVM_MODE_VISUAL_LINE)
+      # Something you want to do...
+    ;;
+    $ZVM_MODE_REPLACE)
+      # Something you want to do...
+      MODE="%F{cyan}REPLACE%f"
+    ;;
+  esac
+  RPROMPT=" $MODE"
+}
 
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
@@ -141,9 +133,49 @@ source $ZSH/oh-my-zsh.sh
 #
 # From bash
 export PATH=~/.local/bin:$PATH
-export WIN_PATH=/mnt/c/Users/u726371
-alias cdclients="cd $WIN_PATH/OneDrive\ -\ Finastra/clients/"
-alias explorer="explorer.exe ."
-source ~/py_envs/bin/activate
+#source ~/py_envs/bin/activate
 alias trs="tmux rename-session"
-alias pickebox_encrypt="java -cp $WIN_PATH/OneDrive\ -\ Finastra/clients/ALL_CLIENTS/picketbox-5.0.3.Final-redhat-00007.jar org.picketbox.datasource.security.SecureIdentityLoginModule"
+# Stern autocomplete
+source <(stern --completion=zsh)
+
+# Login to RedHat Openshift Clusters
+# NonProd
+alias oclogindcr="oc login https://api.cluster0016.non-prod.ichp.ing.net:6443 --username=ze58nl"
+alias ocloginwpr="oc login https://api.cluster0017.non-prod.ichp.ing.net:6443 --username=ze58nl"
+# PROD
+alias oclogindcrprod="oc login https://api.cluster0018.prod.ichp.ing.net:6443 --username=ze58nl"
+alias ocloginwprprod="oc login https://api.cluster0019.prod.ichp.ing.net:6443 --username=ze58nl"
+# Open JDK paths from brew
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@25/bin:$PATH"
+export PATH="/opt/homebrew/bin:$PATH"
+
+# oc tail logs using substring from podname
+oclogs() {
+    local follow=""
+
+    if [ "$#" -eq 1 ]; then
+        :
+    elif [ "$#" -eq 2 ] && [ "$1" = "-f" ]; then
+        follow="-f"
+        shift
+    else
+        echo "Usage: oclogs [-f] <pod-name-pattern>" >&2
+        return 1
+    fi
+
+    local pod
+    pod=$(
+        oc get po --no-headers \
+        | awk '{print $1}' \
+        | grep "$1" \
+        | head -n1
+    )
+
+    if [ -z "$pod" ]; then
+        echo "No pod found matching '$1'" >&2
+        return 1
+    fi
+
+    oc logs $follow "$pod"
+}

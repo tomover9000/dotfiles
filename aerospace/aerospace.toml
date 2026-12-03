@@ -240,3 +240,6 @@ run = ['layout floating']
 [[on-window-detected]]
 if.app-id = 'com.apple.iCal'
 run = ['layout floating']
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = ['move-node-to-workspace s']
